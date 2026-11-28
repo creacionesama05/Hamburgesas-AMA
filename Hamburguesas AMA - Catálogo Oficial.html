@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMBURGUESAS AMA | Sabor de Campeones</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel + Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            display: ['Cinzel', 'Playfair Display', 'serif'],
+          },
+          colors: {
+            ama: {
+              carbon: '#0F0F12',
+              surface: '#17171C',
+              card: '#1E1E24',
+              soft: '#26262E',
+              gold: '#C9A255',
+              goldBright: '#E5BF6A',
+              goldDark: '#9A742B',
+              goldLight: '#F3DC9F',
+              cream: '#F8F5EE',
+              muted: '#A39E93',
+              red: '#C82828',
+              redBright: '#E53935',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .gold-btn {
+      background: linear-gradient(135deg, #C9A255 0%, #E5BF6A 50%, #A98236 100%);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #B89144 0%, #D4AF55 50%, #94702B 100%);
+    }
+    .card-dark-gold {
+      background-color: #1E1E24;
+      border: 1px solid rgba(201, 162, 85, 0.25);
+    }
+    .card-dark-gold:hover {
+      border-color: rgba(229, 191, 106, 0.72);
+      box-shadow: 0 16px 34px -10px rgba(201, 162, 85, 0.22);
+    }
+    @keyframes burgerFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .burger-float {
+      animation: burgerFloat 4.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-ama-carbon text-ama-cream font-sans antialiased selection:bg-ama-gold selection:text-ama-carbon">
+
+  <!-- =========================================================
+       1. NAVEGACIÓN SUPERIOR FIJA (HEADER)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-ama-carbon/95 backdrop-blur-md border-b border-ama-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Emblema Oficial HAMBURGUESAS AMA -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-ama-surface border border-ama-gold/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-10 h-10" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" fill="#17171C" stroke="#E5BF6A" stroke-width="3" />
+            <circle cx="60" cy="60" r="47" fill="none" stroke="#C82828" stroke-width="1.5" stroke-dasharray="4 3" />
+            <!-- Pan superior brioche -->
+            <path d="M26 52 C26 32, 94 32, 94 52 Z" fill="#D9822B" stroke="#F3DC9F" stroke-width="1.5" />
+            <ellipse cx="46" cy="40" rx="2.5" ry="1.3" fill="#FFF3D1" />
+            <ellipse cx="60" cy="37" rx="2.5" ry="1.3" fill="#FFF3D1" />
+            <ellipse cx="74" cy="41" rx="2.5" ry="1.3" fill="#FFF3D1" />
+            <!-- Aro de cebolla + Queso -->
+            <rect x="24" y="53" width="72" height="5" rx="2.5" fill="#F4B43A" />
+            <path d="M24 58 L38 66 L52 58 L68 67 L84 58 L96 63 L96 58 Z" fill="#FFD147" />
+            <!-- Carne artesanal conejo-res -->
+            <rect x="23" y="61" width="74" height="10" rx="5" fill="#5A2A18" stroke="#36160B" stroke-width="1.5" />
+            <!-- Tocino -->
+            <path d="M26 73 Q42 70 60 73 T94 73" stroke="#C82828" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Pan base -->
+            <path d="M27 77 H93 C93 85, 86 88, 60 88 C34 88, 27 85, 27 77 Z" fill="#C97422" stroke="#F3DC9F" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <div>
+          <span class="font-display text-base sm:text-xl font-bold tracking-wide text-white block leading-none">
+            HAMBURGUESAS <span class="text-ama-goldBright">AMA</span>
+          </span>
+          <span class="text-[11px] sm:text-xs text-ama-gold font-medium tracking-wide block mt-0.5">
+            Carne de conejo con res &bull; Sabor de campeones
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ama-muted">
+        <a href="#inicio" class="hover:text-ama-goldBright transition-colors">Inicio</a>
+        <a href="#destacados" class="hover:text-ama-goldBright transition-colors">Más Pedidas</a>
+        <a href="#catalogo" class="hover:text-ama-goldBright transition-colors">Menú</a>
+        <a href="#pedidos" class="hover:text-ama-goldBright transition-colors">Tu Orden</a>
+        <a href="#contacto" class="hover:text-ama-goldBright transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Botones Derecha: Configurar + Carrito -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="toggleConfigModal(true)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-ama-cream bg-ama-soft hover:bg-ama-card border border-ama-gold/30 transition-colors"
+          title="Configurar WhatsApp e Instagram"
+        >
+          <i class="fa-solid fa-sliders text-ama-goldBright"></i>
+          <span class="hidden lg:inline">Configurar enlaces</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleCart(true)"
+          class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl gold-btn text-ama-carbon text-sm font-extrabold shadow-md transition-all active:scale-95"
+          aria-label="Abrir carrito de pedidos"
+        >
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="hidden sm:inline">Mi Orden</span>
+          <span
+            id="cart-badge"
+            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-ama-carbon text-ama-goldBright text-xs font-extrabold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO / PORTADA OFICIAL CON HAMBURGUESA GOURMET SVG
+       ========================================================= -->
+  <section id="inicio" class="relative bg-gradient-to-b from-ama-surface via-ama-carbon to-ama-carbon overflow-hidden border-b border-ama-gold/25">
+    <!-- Resplandor ambiental dorado y rojo -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-ama-gold/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-ama-red/10 blur-3xl"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Columna Izquierda: Marca, Lema, Sello y Botones -->
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ama-red/20 border border-ama-redBright/40 text-ama-goldLight text-xs font-bold uppercase tracking-widest mb-4">
+            <i class="fa-solid fa-fire-flame-curved text-ama-redBright"></i>
+            <span>Receta Especial &middot; Carne de Conejo con Res</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[62px] font-bold tracking-[0.04em] text-white leading-[1.06]">
+            HAMBURGUESAS<br />
+            <span class="text-ama-goldBright tracking-[0.06em]">AMA</span>
+          </h1>
+
+          <p class="mt-3 text-lg sm:text-2xl font-serif italic text-ama-goldLight">
+            Sabor artesanal que conquista desde el primer bocado
+          </p>
+
+          <!-- Sello de Calidad -->
+          <div class="mt-5 inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 px-4 py-2 rounded-2xl bg-ama-card border border-ama-gold/35">
+            <span class="font-serif text-xs sm:text-sm font-bold tracking-[0.12em] text-white uppercase">
+              CARNE FRESCA AL MOMENTO
+            </span>
+            <span class="hidden sm:inline text-ama-goldBright">&bull;</span>
+            <span class="font-serif text-xs sm:text-sm font-bold tracking-[0.14em] text-ama-goldBright uppercase">
+              COMBOS ESCOLAR Y GALLERO
+            </span>
+          </div>
+
+          <p class="mt-5 text-sm sm:text-base text-ama-muted max-w-xl leading-relaxed">
+            Preparamos nuestras hamburguesas con mezcla artesanal de <strong class="text-white">carne de conejo con res</strong>, tocino dorado, aros de cebolla crujientes, papas fritas recién hechas y tus bebidas Boing o Gomiboing favoritas.
+          </p>
+
+          <!-- Botones principales de acción y las 2 líneas de WhatsApp -->
+          <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full sm:w-auto">
+            <a
+              href="#destacados"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl gold-btn text-ama-carbon font-extrabold text-sm shadow-lg transition-all active:scale-[0.98]"
+            >
+              <i class="fa-solid fa-burger"></i>
+              <span>Combos Más Pedidos</span>
+            </a>
+
+            <a
+              href="#catalogo"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-ama-card hover:bg-ama-soft text-white border border-ama-gold/40 font-bold text-sm transition-all active:scale-[0.98]"
+            >
+              <i class="fa-solid fa-utensils text-ama-goldBright"></i>
+              <span>Ver Menú Completo</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="openDirectWhatsApp(1)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-ama-surface hover:bg-black text-white border border-[#25D366]/45 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+              <span>WA 1: 56 1805 6102</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openDirectWhatsApp(2)"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-ama-surface hover:bg-black text-white border border-[#25D366]/45 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-[0.98]"
+            >
+              <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+              <span>WA 2: 55 8355 5487</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Insignia / Ilustración Vectorial Detallada de Hamburguesa Gourmet -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-76 h-76 sm:w-96 sm:h-96 burger-float flex items-center justify-center">
+            <svg viewBox="0 0 420 420" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Insignia oficial Hamburguesas AMA con hamburguesa gourmet de doble carne, queso derretido, tocino y aros de cebolla">
+              <defs>
+                <radialGradient id="heroMedalBg" cx="50%" cy="45%" r="52%">
+                  <stop offset="0%" stop-color="#2B2418" />
+                  <stop offset="65%" stop-color="#19181D" />
+                  <stop offset="100%" stop-color="#0F0F12" />
+                </radialGradient>
+                <linearGradient id="goldRingGrad" x1="30" y1="30" x2="390" y2="390" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#9A742B" />
+                  <stop offset="35%" stop-color="#F3DC9F" />
+                  <stop offset="70%" stop-color="#C9A255" />
+                  <stop offset="100%" stop-color="#8C6726" />
+                </linearGradient>
+                <linearGradient id="briocheTop" x1="120" y1="105" x2="300" y2="185" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F4A842" />
+                  <stop offset="50%" stop-color="#D97A22" />
+                  <stop offset="100%" stop-color="#9E4B10" />
+                </linearGradient>
+                <linearGradient id="pattyGrad" x1="100" y1="200" x2="320" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6B321C" />
+                  <stop offset="50%" stop-color="#4A1F10" />
+                  <stop offset="100%" stop-color="#2E1108" />
+                </linearGradient>
+                <linearGradient id="cheddarMelt" x1="110" y1="195" x2="310" y2="255" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE066" />
+                  <stop offset="60%" stop-color="#F59F00" />
+                  <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+                <path id="amaTopArc" d="M 76,210 A 134,134 0 1,1 344,210" />
+                <path id="amaBottomArc" d="M 346,218 A 136,136 0 0,1 74,218" />
+              </defs>
+
+              <!-- Aro exterior ornamental -->
+              <circle cx="210" cy="210" r="196" fill="none" stroke="url(#goldRingGrad)" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.7" />
+              <circle cx="210" cy="210" r="184" fill="url(#heroMedalBg)" stroke="url(#goldRingGrad)" stroke-width="5" />
+              <circle cx="210" cy="210" r="172" fill="none" stroke="#C82828" stroke-width="2" opacity="0.85" />
+
+              <!-- Textos curvos del emblema -->
+              <text fill="#F3DC9F" font-family="Cinzel, serif" font-size="21" font-weight="800" letter-spacing="3.5">
+                <textPath href="#amaTopArc" startOffset="50%" text-anchor="middle">
+                  HAMBURGUESAS AMA
+                </textPath>
+              </text>
+              <text fill="#E5BF6A" font-family="Cinzel, serif" font-size="14" font-weight="700" letter-spacing="2.8">
+                <textPath href="#amaBottomArc" startOffset="50%" text-anchor="middle">
+                  CONEJO &amp; RES &bull; GALLERO
+                </textPath>
+              </text>
+
+              <!-- Sombra bajo la hamburguesa -->
+              <ellipse cx="210" cy="316" rx="108" ry="15" fill="#000000" opacity="0.65" />
+
+              <!-- Pan Brioche Inferior -->
+              <path d="M114 278 H306 C306 298, 286 308, 210 308 C134 308, 114 298, 114 278 Z" fill="#C76D1E" stroke="#7A3B08" stroke-width="2" />
+              <path d="M122 280 H298" stroke="#F4B259" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+
+              <!-- Segunda Carne Artesanal (Base) -->
+              <rect x="104" y="253" width="212" height="25" rx="12" fill="url(#pattyGrad)" stroke="#240D06" stroke-width="2" />
+              <g stroke="#240D06" stroke-width="2.2" stroke-linecap="round" opacity="0.6">
+                <line x1="130" y1="258" x2="144" y2="273" />
+                <line x1="165" y1="258" x2="179" y2="273" />
+                <line x1="200" y1="258" x2="214" y2="273" />
+                <line x1="235" y1="258" x2="249" y2="273" />
+                <line x1="270" y1="258" x2="284" y2="273" />
+              </g>
+
+              <!-- Lámina de Queso Cheddar Derretido Inferior -->
+              <path d="M106 252 L144 252 L162 271 L182 252 L236 252 L258 274 L278 252 L314 252 L314 258 L106 258 Z" fill="url(#cheddarMelt)" />
+
+              <!-- Primera Carne Artesanal (Superior) -->
+              <rect x="102" y="226" width="216" height="26" rx="12.5" fill="url(#pattyGrad)" stroke="#240D06" stroke-width="2" />
+              <g stroke="#8F4628" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+                <line x1="124" y1="233" x2="152" y2="233" />
+                <line x1="176" y1="233" x2="218" y2="233" />
+                <line x1="242" y1="233" x2="288" y2="233" />
+              </g>
+
+              <!-- Queso Derretido Principal -->
+              <path d="M104 224 L132 224 L148 248 L168 224 L208 224 L228 252 L248 224 L316 224 L316 231 L104 231 Z" fill="url(#cheddarMelt)" />
+
+              <!-- Tiras de Tocino Crujiente -->
+              <path d="M102 214 C126 205, 148 221, 174 213 C200 205, 224 221, 250 213 C274 205, 296 218, 318 212 L316 223 C294 228, 272 216, 248 223 C222 231, 198 216, 172 223 C146 231, 124 216, 102 223 Z" fill="#B82424" stroke="#6E1111" stroke-width="1.5" />
+              <path d="M112 217 C134 211, 152 221, 176 216 C202 211, 226 221, 252 216 C274 211, 294 219, 310 216" stroke="#F8B4B4" stroke-width="2.2" stroke-linecap="round" opacity="0.75" />
+
+              <!-- Aros de Cebolla Dorados Crujientes -->
+              <ellipse cx="154" cy="199" rx="34" ry="11" fill="#F6B93B" stroke="#B7791F" stroke-width="2.5" />
+              <ellipse cx="154" cy="199" rx="22" ry="5.5" fill="#19181D" />
+              <ellipse cx="212" cy="197" rx="36" ry="11.5" fill="#FAD36B" stroke="#B7791F" stroke-width="2.5" />
+              <ellipse cx="212" cy="197" rx="23" ry="5.5" fill="#19181D" />
+              <ellipse cx="268" cy="200" rx="33" ry="10.5" fill="#F6B93B" stroke="#B7791F" stroke-width="2.5" />
+              <ellipse cx="268" cy="200" rx="20" ry="5" fill="#19181D" />
+
+              <!-- Lechuga fresca rizada -->
+              <path d="M104 188 Q122 178 140 188 T176 188 T212 188 T248 188 T284 188 T316 188 L312 195 Q282 199 252 194 T192 195 T132 194 L106 194 Z" fill="#38A169" stroke="#22543D" stroke-width="1.4" />
+
+              <!-- Pan Brioche Superior Abombado con Ajonjolí -->
+              <path d="M110 184 C110 124, 310 124, 310 184 C310 188, 304 190, 210 190 C116 190, 110 188, 110 184 Z" fill="url(#briocheTop)" stroke="#7A3B08" stroke-width="2" />
+              <!-- Brillo superior del pan -->
+              <path d="M142 146 C172 132, 248 132, 278 146" stroke="#FFE8B3" stroke-width="4.5" stroke-linecap="round" opacity="0.55" />
+              <!-- Semillas de ajonjolí -->
+              <g fill="#FFF7E0">
+                <ellipse cx="164" cy="152" rx="4.5" ry="2.2" transform="rotate(-18 164 152)" />
+                <ellipse cx="192" cy="144" rx="4.5" ry="2.2" transform="rotate(10 192 144)" />
+                <ellipse cx="224" cy="145" rx="4.5" ry="2.2" transform="rotate(-12 224 145)" />
+                <ellipse cx="254" cy="153" rx="4.5" ry="2.2" transform="rotate(20 254 153)" />
+                <ellipse cx="148" cy="166" rx="4.5" ry="2.2" transform="rotate(-24 148 166)" />
+                <ellipse cx="180" cy="161" rx="4.5" ry="2.2" transform="rotate(8 180 161)" />
+                <ellipse cx="210" cy="159" rx="4.5" ry="2.2" transform="rotate(-6 210 159)" />
+                <ellipse cx="240" cy="162" rx="4.5" ry="2.2" transform="rotate(14 240 162)" />
+                <ellipse cx="272" cy="167" rx="4.5" ry="2.2" transform="rotate(25 272 167)" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. COMBOS Y ESPECIALIDADES MÁS PEDIDAS (#destacados)
+       ========================================================= -->
+  <section id="destacados" class="bg-ama-surface border-b border-ama-gold/25 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ama-gold/15 border border-ama-gold/35 text-ama-goldBright text-xs font-bold uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-crown"></i>
+            <span>Favoritos de la Casa &middot; Hamburguesas AMA</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Combos y Especialidades Más Pedidas
+          </h2>
+          <p class="text-sm sm:text-base text-ama-muted mt-1.5 max-w-2xl">
+            Nuestras dos estrellas preparadas con carne de conejo con res, tocino y aros de cebolla dorados, listas en paquete o individuales.
+          </p>
+        </div>
+
+        <a
+          href="#catalogo"
+          class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ama-card hover:bg-ama-soft text-white border border-ama-gold/35 text-xs sm:text-sm font-bold transition-colors"
+        >
+          <span>Ver todo el menú</span>
+          <i class="fa-solid fa-arrow-down text-ama-goldBright"></i>
+        </a>
+      </div>
+
+      <!-- Cuadrícula de Productos Destacados -->
+      <div id="featured-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámico -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CATÁLOGO INTERACTIVO FILTRABLE POR CATEGORÍAS (#catalogo)
+       ========================================================= -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <span id="cat-todos" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-combos" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-hamburguesas" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-papas" class="block -mt-20 pt-20 pointer-events-none"></span>
+    <span id="cat-bebidas" class="block -mt-20 pt-20 pointer-events-none"></span>
+
+    <!-- Encabezado de Catálogo + Buscador -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ama-goldBright">
+          <i class="fa-solid fa-fire"></i>
+          <span>Menú Oficial en Pesos Mexicanos (MXN)</span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+          Menú Hamburguesas AMA
+        </h2>
+        <p class="text-sm sm:text-base text-ama-muted mt-1.5">
+          Selecciona presentación (sola o en combo), ajusta tu cantidad y manda tu orden directo por WhatsApp.
+        </p>
+      </div>
+
+      <!-- Buscador en tiempo real -->
+      <div class="relative w-full md:w-80">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-ama-muted text-sm"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="handleSearch(this.value)"
+          placeholder="Buscar escuela, gallero, papas, gomiboing..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white placeholder:text-ama-muted focus:outline-none focus:border-ama-goldBright focus:ring-2 focus:ring-ama-gold/20"
+        />
+      </div>
+    </div>
+
+    <!-- Tabs Interactivos + Botón copiar link de categoría -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b border-ama-gold/20">
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <button
+        type="button"
+        onclick="copyCategoryLink()"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ama-card hover:bg-ama-soft text-ama-cream border border-ama-gold/30 text-xs font-semibold transition-colors"
+        title="Copiar enlace directo a esta categoría"
+      >
+        <i class="fa-solid fa-link text-ama-goldBright"></i>
+        <span>Copiar link de categoría</span>
+      </button>
+    </div>
+
+    <!-- Cuadrícula de Productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Estado vacío si no hay resultados -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 bg-ama-surface rounded-3xl border border-ama-gold/30">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-ama-card text-ama-goldBright flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-burger"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-white">Sin coincidencias en el menú</h3>
+      <p class="text-sm text-ama-muted mt-1 mb-4">Prueba con otra palabra o muestra todo el menú disponible.</p>
+      <button
+        type="button"
+        onclick="resetFilters()"
+        class="px-5 py-2.5 rounded-xl gold-btn text-ama-carbon text-sm font-bold transition-colors"
+      >
+        Mostrar todo el menú
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SECCIÓN ARMADO RÁPIDO DE ORDEN (#pedidos)
+       ========================================================= -->
+  <section id="pedidos" class="bg-ama-surface border-y border-ama-gold/25 py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-6 sm:p-10 card-dark-gold shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-ama-goldBright">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Orden Rápida por WhatsApp</span>
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+            ¿Listo para pedir tus hamburguesas?
+          </h3>
+          <p class="text-sm text-ama-muted max-w-xl">
+            Revisa tus combos, papas y bebidas en el carrito, escribe tu nombre y modalidad de entrega, y envía tu orden directa a cualquiera de nuestras 2 líneas de WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-2xl gold-btn text-ama-carbon font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="section-cart-cta">Abrir Mi Orden (0)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. REDES OFICIALES Y CONTACTO DIRECTO (#contacto)
+       ========================================================= -->
+  <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-ama-goldBright">Canales Directos</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+          Redes Oficiales y Pedidos
+        </h2>
+        <p class="text-sm text-ama-muted mt-1">
+          Haz tu pedido directo en nuestras dos líneas de WhatsApp o síguenos en <strong class="text-white">@hamburgesas_ama</strong>.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleConfigModal(true)"
+        class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ama-card hover:bg-ama-soft text-white border border-ama-gold/35 text-xs font-semibold transition-colors"
+      >
+        <i class="fa-solid fa-pen-to-square text-ama-goldBright"></i>
+        <span>Editar enlaces</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Tarjeta 1: WhatsApp Directo (2 líneas activas) -->
+      <div class="rounded-3xl p-6 card-dark-gold flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center text-xl">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#25D366]/15 text-[#25D366] text-[10px] font-bold">2 Líneas Activas</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white">WhatsApp Pedidos</h3>
+          <p class="text-xs text-ama-muted leading-relaxed" id="display-wa-number">
+            Línea 1: <strong class="text-white">56 1805 6102</strong><br />
+            Línea 2: <strong class="text-white">55 8355 5487</strong>
+          </p>
+        </div>
+        <div class="space-y-2">
+          <button
+            type="button"
+            onclick="openDirectWhatsApp(1)"
+            class="w-full py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1FB858] text-ama-carbon font-extrabold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>WA 1 · 56 1805 6102</span>
+          </button>
+          <button
+            type="button"
+            onclick="openDirectWhatsApp(2)"
+            class="w-full py-2.5 px-3 rounded-xl bg-ama-soft hover:bg-black text-white border border-[#25D366]/45 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+          >
+            <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i>
+            <span>WA 2 · 55 8355 5487</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Instagram Oficial (@hamburgesas_ama) -->
+      <div class="rounded-3xl p-6 card-dark-gold flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-11 h-11 rounded-2xl bg-[#DD2A7B]/20 text-[#F58529] flex items-center justify-center text-xl">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-ama-gold/20 text-ama-goldBright text-[10px] font-bold">@hamburgesas_ama</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white">Instagram Oficial</h3>
+          <p class="text-xs text-ama-muted leading-relaxed">
+            Síguenos en <strong class="text-white">@hamburgesas_ama</strong> para ver promociones del día, combos especiales y entregas.
+          </p>
+        </div>
+        <a
+          id="link-instagram"
+          href="https://www.instagram.com/hamburgesas_ama?lqvp=aWtjbzhhMDR1OGJi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-opacity"
+        >
+          <i class="fa-brands fa-instagram text-base"></i>
+          <span>Seguir @hamburgesas_ama</span>
+        </a>
+      </div>
+
+      <!-- Tarjeta 3: Compartir Menú Digital -->
+      <div class="rounded-3xl p-6 card-dark-gold flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-ama-gold/15 text-ama-goldBright flex items-center justify-center text-xl">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-white">Compartir Menú</h3>
+          <p class="text-xs text-ama-muted leading-relaxed">
+            Copia el enlace del menú digital para mandarlo a tus amigos, familia o compañeros de la escuela.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="copyCatalogShareLink()"
+          class="w-full py-3 px-4 rounded-xl gold-btn text-ama-carbon font-extrabold text-xs flex items-center justify-center gap-2 transition-colors"
+        >
+          <i class="fa-regular fa-copy"></i>
+          <span>Copiar Enlace del Menú</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FOOTER DE MARCA
+       ========================================================= -->
+  <footer class="bg-ama-surface border-t border-ama-gold/25 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center space-y-3">
+      <p class="font-display text-xl sm:text-2xl font-bold tracking-wider text-white">
+        HAMBURGUESAS <span class="text-ama-goldBright">AMA</span>
+      </p>
+      <p class="font-serif text-xs sm:text-sm font-bold tracking-[0.14em] text-ama-gold uppercase">
+        CARNE DE CONEJO CON RES &bull; SABOR DE CAMPEONES
+      </p>
+      <p class="text-xs text-ama-muted">
+        Pedidos WhatsApp: <strong class="text-white">56 1805 6102</strong> &bull; <strong class="text-white">55 8355 5487</strong> &bull; Instagram: <strong class="text-ama-goldBright">@hamburgesas_ama</strong>
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-ama-muted pt-2">
+        <a href="#inicio" class="hover:text-ama-goldBright">Inicio</a>
+        <span>&bull;</span>
+        <a href="#destacados" class="hover:text-ama-goldBright">Más Pedidas</a>
+        <span>&bull;</span>
+        <a href="#catalogo" class="hover:text-ama-goldBright">Menú</a>
+        <span>&bull;</span>
+        <a href="#contacto" class="hover:text-ama-goldBright">Contacto</a>
+        <span>&bull;</span>
+        <button type="button" onclick="toggleConfigModal(true)" class="underline decoration-ama-gold hover:text-white">
+          Configurar enlaces
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. CAJÓN LATERAL DE CARRITO Y ENVÍO POR WHATSAPP
+       ========================================================= -->
+  <div
+    id="cart-overlay"
+    onclick="toggleCart(false)"
+    class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ama-surface text-ama-cream shadow-2xl border-l border-ama-gold/30 transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Carrito de pedidos Hamburguesas AMA"
+  >
+    <!-- Encabezado del carrito -->
+    <div class="px-5 py-4 bg-ama-carbon border-b border-ama-gold/25 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-ama-card border border-ama-gold/40 flex items-center justify-center text-ama-goldBright shrink-0">
+          <i class="fa-solid fa-burger"></i>
+        </div>
+        <div>
+          <h2 class="font-display text-base font-bold text-white leading-tight">HAMBURGUESAS AMA</h2>
+          <p class="text-xs text-ama-muted" id="cart-subtitle">0 artículos en tu orden</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="toggleCart(false)"
+        class="w-9 h-9 rounded-xl hover:bg-ama-soft text-ama-muted hover:text-white flex items-center justify-center transition-colors"
+        aria-label="Cerrar carrito"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Lista de productos agregados -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3 bg-ama-surface">
+      <!-- Renderizado dinámico -->
+    </div>
+
+    <!-- Datos del cliente y envío por WhatsApp -->
+    <div class="p-5 bg-ama-carbon border-t border-ama-gold/25 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label for="customer-name" class="block text-[11px] font-bold uppercase tracking-wider text-ama-goldLight mb-1">
+            Tu Nombre <span class="text-ama-redBright">*</span>
+          </label>
+          <input
+            type="text"
+            id="customer-name"
+            placeholder="Ej. Carlos"
+            class="w-full px-3 py-2 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white placeholder:text-ama-muted focus:outline-none focus:border-ama-goldBright"
+          />
+        </div>
+
+        <div>
+          <label for="customer-phone" class="block text-[11px] font-bold uppercase tracking-wider text-ama-goldLight mb-1">
+            Teléfono / WhatsApp
+          </label>
+          <input
+            type="tel"
+            id="customer-phone"
+            placeholder="10 dígitos"
+            class="w-full px-3 py-2 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white placeholder:text-ama-muted focus:outline-none focus:border-ama-goldBright"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="delivery-mode" class="block text-[11px] font-bold uppercase tracking-wider text-ama-goldLight mb-1">
+          Modalidad de entrega <span class="text-ama-redBright">*</span>
+        </label>
+        <select
+          id="delivery-mode"
+          class="w-full px-3 py-2 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white focus:outline-none focus:border-ama-goldBright"
+        >
+          <option value="Entrega local / escuela">Entrega local / escuela</option>
+          <option value="Envío a domicilio">Envío a domicilio</option>
+          <option value="Paso a recoger">Paso a recoger</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="customer-notes" class="block text-[11px] font-bold uppercase tracking-wider text-ama-goldLight mb-1">
+          Notas (sin cebolla, aderezos, ubicación...)
+        </label>
+        <input
+          type="text"
+          id="customer-notes"
+          placeholder="Especificaciones de tu orden..."
+          class="w-full px-3 py-2 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white placeholder:text-ama-muted focus:outline-none focus:border-ama-goldBright"
+        />
+      </div>
+
+      <!-- Total -->
+      <div class="pt-1.5 border-t border-ama-gold/25 flex items-center justify-between">
+        <div>
+          <span class="text-xs text-ama-muted block">Total a Pagar</span>
+          <span class="text-[10px] text-ama-gold">Precios en pesos mexicanos (MXN)</span>
+        </div>
+        <span id="cart-total" class="font-display text-2xl font-bold text-ama-goldBright">$0 MXN</span>
+      </div>
+
+      <!-- Botones WhatsApp 1 y 2 + Copiar y Vaciar -->
+      <div class="space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="sendOrderWhatsApp(1)"
+            class="py-3 px-3 rounded-2xl bg-[#25D366] hover:bg-[#1FB858] text-ama-carbon font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99]"
+          >
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span id="btn-wa-1-label">WhatsApp 1 (56 1805 6102)</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="sendOrderWhatsApp(2)"
+            class="py-3 px-3 rounded-2xl bg-ama-card hover:bg-black text-white border border-[#25D366]/50 font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-[0.99]"
+          >
+            <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+            <span id="btn-wa-2-label">WhatsApp 2 (55 8355 5487)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="copyOrderSummary()"
+            class="py-2.5 px-3 rounded-xl bg-ama-card hover:bg-ama-soft text-white border border-ama-gold/30 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <i class="fa-regular fa-copy text-ama-goldBright"></i>
+            <span>Copiar Orden</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="clearCart()"
+            class="py-2.5 px-3 rounded-xl bg-ama-card hover:bg-red-950/60 text-red-400 border border-red-800/50 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <i class="fa-regular fa-trash-can"></i>
+            <span>Vaciar Orden</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       8. MODAL DE CONFIGURACIÓN RÁPIDA DE ENLACES
+       ========================================================= -->
+  <div
+    id="config-modal"
+    onclick="if(event.target === this) toggleConfigModal(false)"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="config-modal-title"
+  >
+    <div class="bg-ama-surface rounded-3xl max-w-md w-full p-6 sm:p-7 border border-ama-gold/40 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-ama-gold/20 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-ama-card text-ama-goldBright flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 id="config-modal-title" class="font-display text-lg font-bold text-white">
+              Enlaces Hamburguesas AMA
+            </h3>
+            <p class="text-xs text-ama-muted">Números de WhatsApp e Instagram oficial</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleConfigModal(false)"
+          class="w-8 h-8 rounded-lg hover:bg-ama-soft text-ama-muted hover:text-white flex items-center justify-center"
+          aria-label="Cerrar configuración"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveConfigForm(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cfg-whatsapp-1" class="block text-xs font-bold text-ama-goldLight mb-1">
+              WhatsApp 1 (52 + 10 dígitos)
+            </label>
+            <input
+              type="text"
+              id="cfg-whatsapp-1"
+              placeholder="525618056102"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white focus:outline-none focus:border-ama-goldBright"
+            />
+          </div>
+
+          <div>
+            <label for="cfg-whatsapp-2" class="block text-xs font-bold text-ama-goldLight mb-1">
+              WhatsApp 2 (52 + 10 dígitos)
+            </label>
+            <input
+              type="text"
+              id="cfg-whatsapp-2"
+              placeholder="525583555487"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white focus:outline-none focus:border-ama-goldBright"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="cfg-instagram" class="block text-xs font-bold text-ama-goldLight mb-1">
+            Enlace de Instagram (@hamburgesas_ama)
+          </label>
+          <input
+            type="url"
+            id="cfg-instagram"
+            placeholder="https://www.instagram.com/hamburgesas_ama?lqvp=aWtjbzhhMDR1OGJi"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-ama-card border border-ama-gold/35 text-sm text-white focus:outline-none focus:border-ama-goldBright"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            onclick="toggleConfigModal(false)"
+            class="px-4 py-2.5 rounded-xl bg-ama-card text-ama-cream text-xs font-semibold hover:bg-ama-soft"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl gold-btn text-ama-carbon text-xs font-extrabold shadow-xs"
+          >
+            Guardar Enlaces
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"
+  ></div>
+
+  <!-- =========================================================
+       9. JAVASCRIPT COMPLETO (MENÚ, FILTROS, CARRITO, WHATSAPP)
+       ========================================================= -->
+  <script>
+    const DEFAULT_CONFIG = {
+      brandName: 'HAMBURGUESAS AMA',
+      slogan: 'Carne de conejo con res · Sabor de campeones',
+      seal: 'GRACIAS POR TU PREFERENCIA · HAMBURGUESAS AMA',
+      whatsappNumber1: '525618056102', // 56 1805 6102
+      whatsappNumber2: '525583555487', // 55 8355 5487
+      instagramUrl: 'https://www.instagram.com/hamburgesas_ama?lqvp=aWtjbzhhMDR1OGJi'
+    };
+
+    let CONFIG = { ...DEFAULT_CONFIG };
+    try {
+      const savedConfig = localStorage.getItem('hamburguesas_ama_config_v1');
+      if (savedConfig) {
+        CONFIG = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+      }
+      if (!CONFIG.whatsappNumber1) CONFIG.whatsappNumber1 = DEFAULT_CONFIG.whatsappNumber1;
+      if (!CONFIG.whatsappNumber2) CONFIG.whatsappNumber2 = DEFAULT_CONFIG.whatsappNumber2;
+      if (!CONFIG.instagramUrl) CONFIG.instagramUrl = DEFAULT_CONFIG.instagramUrl;
+    } catch (e) {
+      CONFIG = { ...DEFAULT_CONFIG };
+    }
+
+    function formatPhoneDisplay(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      const local10 = digits.length >= 10 ? digits.slice(-10) : digits;
+      if (local10.length === 10) {
+        return `${local10.slice(0, 2)} ${local10.slice(2, 6)} ${local10.slice(6)}`;
+      }
+      return digits;
+    }
+
+    /**
+     * CATEGORÍAS DEL MENÚ
+     */
+    const CATEGORIES = [
+      { id: 'Todos', label: 'Todos (5)', anchor: 'cat-todos', icon: 'fa-border-all' },
+      { id: 'Combos', label: 'Combos', anchor: 'cat-combos', icon: 'fa-crown' },
+      { id: 'Hamburguesas', label: 'Hamburguesas', anchor: 'cat-hamburguesas', icon: 'fa-burger' },
+      { id: 'Papas y Extras', label: 'Papas y Extras', anchor: 'cat-papas', icon: 'fa-fire' },
+      { id: 'Bebidas', label: 'Bebidas', anchor: 'cat-bebidas', icon: 'fa-bottle-water' }
+    ];
+
+    /**
+     * MENÚ OFICIAL HAMBURGUESAS AMA CON PRECIOS EXACTOS EN MXN
+     */
+    const PRODUCTS = [
+      {
+        id: 'hamburguesa-combo-escuela',
+        name: 'Hamburguesa / Combo de la Escuela',
+        categories: ['Combos', 'Hamburguesas'],
+        primaryCategory: 'Combos',
+        badge: '70g Conejo + Res + Tocino',
+        featured: true,
+        featuredTag: 'Favorito Escolar',
+        description: '70g de carne artesanal de conejo con res y tocino, aros de cebolla dorados, pan brioche y aderezos. Pídela sola o en combo con Boing o Gomiboing.',
+        svgType: 'burgerEscuela',
+        variants: [
+          { id: 'sola-50', label: 'Sola (Hamburguesa 70g + aros)', price: 50, unit: 'pieza' },
+          { id: 'combo-boing-80', label: 'Combo Escolar + Boing normal', price: 80, unit: 'combo' },
+          { id: 'combo-gomiboing250-80', label: 'Combo Escolar + Gomiboing 250g', price: 80, unit: 'combo' },
+          { id: 'combo-gomiboing500-85', label: 'Combo Escolar + Gomiboing 500ml', price: 85, unit: 'combo' }
+        ]
+      },
+      {
+        id: 'hamburguesa-combo-gallero',
+        name: 'Hamburguesa / Combo AMA Gallero',
+        categories: ['Combos', 'Hamburguesas'],
+        primaryCategory: 'Combos',
+        badge: '160g Conejo + Res · Especial',
+        featured: true,
+        featuredTag: 'Especialidad AMA',
+        description: '160g de carne de conejo con res, aros de cebolla crujientes y tocino aparte. Disponible individual o en Combo Gallero Completo con papas y bebida.',
+        svgType: 'burgerGallero',
+        variants: [
+          { id: 'sola-90', label: 'Sola (160g + aros + tocino aparte)', price: 90, unit: 'pieza' },
+          { id: 'combo-gallero-150', label: 'Combo Gallero Completo (160g + papas + bebida)', price: 150, unit: 'combo' }
+        ]
+      },
+      {
+        id: 'papas-fritas',
+        name: 'Papas Fritas',
+        categories: ['Papas y Extras'],
+        primaryCategory: 'Papas y Extras',
+        badge: 'Doradas al Momento',
+        featured: true,
+        featuredTag: 'Acompañamiento',
+        description: 'Papas fritas crujientes recién salidas y sazonadas. Elige Porción Escolar de 200g o Porción Gallero / Grande.',
+        svgType: 'papas',
+        variants: [
+          { id: 'escolar-200g', label: 'Porción Escolar (200g)', price: 25, unit: 'orden' },
+          { id: 'gallero-grande', label: 'Porción Gallero / Grande', price: 45, unit: 'orden' }
+        ]
+      },
+      {
+        id: 'boing-gomiboing',
+        name: 'Boing y Gomiboing',
+        categories: ['Bebidas'],
+        primaryCategory: 'Bebidas',
+        badge: 'Bien Fríos',
+        featured: false,
+        description: 'Refrescante Boing tradicional o Gomiboing preparado con gomitas en presentaciones de 250g y 500ml.',
+        svgType: 'gomiboing',
+        variants: [
+          { id: 'boing-normal', label: 'Boing normal', price: 20, unit: 'pieza' },
+          { id: 'gomiboing-250g', label: 'Gomiboing 250g', price: 25, unit: 'vaso' },
+          { id: 'gomiboing-500ml', label: 'Gomiboing 500ml', price: 30, unit: 'vaso' }
+        ]
+      },
+      {
+        id: 'bebida-especial',
+        name: 'Bebida Especial / Refresco',
+        categories: ['Bebidas'],
+        primaryCategory: 'Bebidas',
+        badge: '355ml / Preparada',
+        featured: false,
+        description: 'Bebida refrescante de 355ml o bebida preparada fría ideal para acompañar tu Hamburguesa AMA Gallero.',
+        svgType: 'bebida',
+        variants: [
+          { id: 'bebida-355', label: 'Bebida (355ml / preparada)', price: 35, unit: 'pieza' }
+        ]
+      }
+    ];
+
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let cardQuantities = {};
+    let selectedVariants = {};
+    let cart = [];
+
+    PRODUCTS.forEach(p => {
+      cardQuantities[p.id] = 1;
+      selectedVariants[p.id] = p.variants[0].id;
+    });
+
+    try {
+      const savedCart = localStorage.getItem('hamburguesas_ama_cart_v1');
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {
+      cart = [];
+    }
+
+    function formatMXN(value) {
+      return new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    /**
+     * ILUSTRACIONES VECTORIALES SVG 100% AUTOCONTENIDAS
+     */
+    function getProductSVG(product) {
+      const activeVarId = selectedVariants[product.id] || product.variants[0].id;
+
+      if (product.svgType === 'burgerEscuela') {
+        const isCombo = activeVarId !== 'sola-50';
+        const is500 = activeVarId === 'combo-gomiboing500-85';
+        return `
+          <svg viewBox="0 0 180 105" class="w-44 h-24" fill="none" role="img" aria-label="Hamburguesa o Combo de la Escuela">
+            <!-- Hamburguesa 70g -->
+            <g transform="translate(${isCombo ? '0' : '24'}, 6)">
+              <ellipse cx="66" cy="84" rx="42" ry="6" fill="#000000" opacity="0.45" />
+              <path d="M30 70 H102 C102 79, 92 83, 66 83 C40 83, 30 79, 30 70 Z" fill="#C76D1E" stroke="#7A3B08" stroke-width="1.4" />
+              <rect x="27" y="59" width="78" height="11" rx="5.5" fill="#5A2A18" stroke="#2B1107" stroke-width="1.4" />
+              <path d="M28 58 L46 58 L54 67 L62 58 L82 58 L90 68 L98 58 L104 58 L104 61 L28 61 Z" fill="#F59F00" />
+              <path d="M28 53 Q48 48 66 53 T104 53" stroke="#C82828" stroke-width="3.2" stroke-linecap="round" />
+              <ellipse cx="52" cy="46" rx="14" ry="4.5" fill="#F6B93B" stroke="#B7791F" stroke-width="1.5" />
+              <ellipse cx="80" cy="46" rx="14" ry="4.5" fill="#FAD36B" stroke="#B7791F" stroke-width="1.5" />
+              <path d="M29 42 C29 19, 103 19, 103 42 Z" fill="#E08228" stroke="#7A3B08" stroke-width="1.4" />
+              <ellipse cx="52" cy="29" rx="2.2" ry="1.1" fill="#FFF3D1" />
+              <ellipse cx="66" cy="26" rx="2.2" ry="1.1" fill="#FFF3D1" />
+              <ellipse cx="80" cy="30" rx="2.2" ry="1.1" fill="#FFF3D1" />
+            </g>
+            ${
+              isCombo
+                ? `<!-- Bebida / Gomiboing incluida en Combo -->
+                   <g transform="translate(114, ${is500 ? '10' : '20'})">
+                     <path d="M12 18 H44 L40 ${is500 ? '78' : '68'} H16 Z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.5" />
+                     <rect x="10" y="13" width="36" height="5" rx="2.5" fill="#FFFFFF" />
+                     <line x1="32" y1="2" x2="27" y2="14" stroke="#E53935" stroke-width="3" stroke-linecap="round" />
+                     <circle cx="22" cy="24" r="3" fill="#EF4444" />
+                     <circle cx="30" cy="26" r="3" fill="#10B981" />
+                     <circle cx="26" cy="21" r="2.8" fill="#FACC15" />
+                     <text x="28" y="${is500 ? '54' : '48'}" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1F2937" font-family="Inter, sans-serif">${is500 ? '500ml' : 'BOING'}</text>
+                   </g>`
+                : ''
+            }
+          </svg>
+        `;
+      }
+
+      if (product.svgType === 'burgerGallero') {
+        const isFullCombo = activeVarId === 'combo-gallero-150';
+        return `
+          <svg viewBox="0 0 190 105" class="w-46 h-24" fill="none" role="img" aria-label="Hamburguesa o Combo AMA Gallero 160g">
+            <!-- Hamburguesa 160g -->
+            <g transform="translate(${isFullCombo ? '44' : '46'}, 2)">
+              <ellipse cx="48" cy="89" rx="44" ry="6" fill="#000000" opacity="0.5" />
+              <path d="M10 74 H86 C86 84, 75 88, 48 88 C21 88, 10 84, 10 74 Z" fill="#C76D1E" stroke="#7A3B08" stroke-width="1.4" />
+              <rect x="7" y="61" width="82" height="13" rx="6" fill="#4A1F10" stroke="#240D06" stroke-width="1.4" />
+              <path d="M8 60 L24 60 L32 70 L40 60 L62 60 L70 71 L78 60 L88 60 L88 63 L8 63 Z" fill="#F59F00" />
+              <rect x="7" y="48" width="82" height="12" rx="6" fill="#5A2A18" stroke="#240D06" stroke-width="1.4" />
+              <path d="M9 44 Q28 38 48 44 T87 44" stroke="#C82828" stroke-width="3.6" stroke-linecap="round" />
+              <ellipse cx="32" cy="36" rx="15" ry="4.5" fill="#F6B93B" stroke="#B7791F" stroke-width="1.5" />
+              <ellipse cx="64" cy="36" rx="15" ry="4.5" fill="#FAD36B" stroke="#B7791F" stroke-width="1.5" />
+              <path d="M9 32 C9 8, 87 8, 87 32 Z" fill="#E08228" stroke="#7A3B08" stroke-width="1.4" />
+              <ellipse cx="34" cy="19" rx="2.2" ry="1.1" fill="#FFF3D1" />
+              <ellipse cx="48" cy="16" rx="2.2" ry="1.1" fill="#FFF3D1" />
+              <ellipse cx="62" cy="19" rx="2.2" ry="1.1" fill="#FFF3D1" />
+            </g>
+            ${
+              isFullCombo
+                ? `<!-- Papas a la izquierda -->
+                   <g transform="translate(6, 28)">
+                     <rect x="10" y="6" width="5" height="26" rx="2" fill="#FACC15" stroke="#B45309" stroke-width="1" />
+                     <rect x="17" y="2" width="5" height="30" rx="2" fill="#FDE047" stroke="#B45309" stroke-width="1" />
+                     <rect x="24" y="5" width="5" height="27" rx="2" fill="#FACC15" stroke="#B45309" stroke-width="1" />
+                     <path d="M6 26 H34 L30 60 H10 Z" fill="#C82828" stroke="#FCA5A5" stroke-width="1.2" />
+                   </g>
+                   <!-- Bebida a la derecha -->
+                   <g transform="translate(142, 22)">
+                     <rect x="8" y="16" width="28" height="50" rx="5" fill="#1E293B" stroke="#E5BF6A" stroke-width="1.4" />
+                     <rect x="12" y="11" width="20" height="5" rx="2" fill="#E5BF6A" />
+                     <line x1="26" y1="2" x2="22" y2="12" stroke="#E53935" stroke-width="2.5" stroke-linecap="round" />
+                     <text x="22" y="44" text-anchor="middle" font-size="6" font-weight="800" fill="#F3DC9F" font-family="Cinzel, serif">AMA</text>
+                   </g>`
+                : ''
+            }
+          </svg>
+        `;
+      }
+
+      if (product.svgType === 'papas') {
+        const isLarge = activeVarId === 'gallero-grande';
+        return `
+          <svg viewBox="0 0 160 100" class="w-40 h-24" fill="none" role="img" aria-label="Papas Fritas">
+            <g transform="translate(${isLarge ? '44' : '50'}, ${isLarge ? '6' : '12'})">
+              <rect x="10" y="10" width="6" height="34" rx="2.5" transform="rotate(-10 10 10)" fill="#FACC15" stroke="#B45309" stroke-width="1.1" />
+              <rect x="20" y="4" width="6" height="38" rx="2.5" fill="#FDE047" stroke="#B45309" stroke-width="1.1" />
+              <rect x="30" y="2" width="6" height="40" rx="2.5" fill="#FACC15" stroke="#B45309" stroke-width="1.1" />
+              <rect x="40" y="5" width="6" height="37" rx="2.5" transform="rotate(8 40 5)" fill="#FDE047" stroke="#B45309" stroke-width="1.1" />
+              <rect x="48" y="11" width="6" height="32" rx="2.5" transform="rotate(14 48 11)" fill="#FACC15" stroke="#B45309" stroke-width="1.1" />
+              <path d="M6 34 C22 40, 44 40, 60 34 L53 80 H13 Z" fill="#C82828" stroke="#F3DC9F" stroke-width="1.5" />
+              <circle cx="33" cy="57" r="10" fill="#17171C" stroke="#E5BF6A" stroke-width="1.4" />
+              <text x="33" y="59.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#E5BF6A" font-family="Cinzel, serif">AMA</text>
+            </g>
+          </svg>
+        `;
+      }
+
+      if (product.svgType === 'gomiboing') {
+        const isBoing = activeVarId === 'boing-normal';
+        const is500 = activeVarId === 'gomiboing-500ml';
+        if (isBoing) {
+          return `
+            <svg viewBox="0 0 160 100" class="w-40 h-24" fill="none" role="img" aria-label="Boing normal">
+              <rect x="58" y="20" width="44" height="66" rx="5" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.6" />
+              <path d="M58 20 L66 13 H94 L102 20 Z" fill="#D97706" stroke="#FEF3C7" stroke-width="1.2" />
+              <line x1="92" y1="6" x2="84" y2="20" stroke="#EF4444" stroke-width="3" stroke-linecap="round" />
+              <circle cx="80" cy="48" r="12" fill="#EF4444" />
+              <path d="M76 36 Q82 32 86 36" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
+              <text x="80" y="73" text-anchor="middle" font-size="8" font-weight="900" fill="#111827" font-family="Inter, sans-serif">BOING</text>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 160 100" class="w-40 h-24" fill="none" role="img" aria-label="Gomiboing preparado">
+            <path d="M56 24 H104 L98 ${is500 ? '90' : '82'} H62 Z" fill="#F97316" stroke="#FED7AA" stroke-width="1.6" />
+            <ellipse cx="80" cy="24" rx="24" ry="5" fill="#991B1B" />
+            <circle cx="70" cy="22" r="4.5" fill="#EF4444" />
+            <circle cx="80" cy="20" r="4.5" fill="#10B981" />
+            <circle cx="90" cy="22" r="4.5" fill="#FACC15" />
+            <circle cx="75" cy="26" r="4" fill="#EC4899" />
+            <line x1="94" y1="5" x2="86" y2="22" stroke="#F3DC9F" stroke-width="3.2" stroke-linecap="round" />
+            <text x="80" y="58" text-anchor="middle" font-size="7" font-weight="800" fill="#FFFFFF" font-family="Inter, sans-serif">GOMIBOING</text>
+            <text x="80" y="69" text-anchor="middle" font-size="7.5" font-weight="900" fill="#FEF08A" font-family="Inter, sans-serif">${is500 ? '500 ML' : '250 G'}</text>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 160 100" class="w-40 h-24" fill="none" role="img" aria-label="Bebida especial 355ml">
+          <rect x="60" y="20" width="40" height="68" rx="8" fill="#1E293B" stroke="#E5BF6A" stroke-width="1.8" />
+          <rect x="64" y="14" width="32" height="6" rx="2.5" fill="#E5BF6A" />
+          <path d="M60 40 H100 V66 H60 Z" fill="#C82828" />
+          <text x="80" y="55" text-anchor="middle" font-size="8" font-weight="800" fill="#F3DC9F" font-family="Cinzel, serif">AMA</text>
+          <text x="80" y="79" text-anchor="middle" font-size="6.5" font-weight="700" fill="#CBD5E1" font-family="Inter, sans-serif">355 ML</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * CONSTRUIR TARJETA DE PRODUCTO
+     */
+    function buildProductCardHTML(product, prefix = 'cat') {
+      const qty = cardQuantities[product.id] || 1;
+      const activeVarId = selectedVariants[product.id] || product.variants[0].id;
+      const activeVar = product.variants.find(v => v.id === activeVarId) || product.variants[0];
+      const hasMultipleVariants = product.variants.length > 1;
+      const isFeaturedCard = prefix === 'feat';
+
+      return `
+        <article class="rounded-3xl card-dark-gold transition-all flex flex-col overflow-hidden group">
+          <!-- Visual del producto -->
+          <div class="relative bg-ama-carbon/90 border-b border-ama-gold/20 p-5 flex flex-col items-center justify-center min-h-[172px]">
+            <div class="w-full flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-full ${isFeaturedCard ? 'gold-btn text-ama-carbon font-extrabold' : 'bg-ama-red text-white font-bold'} text-[10px] uppercase tracking-wider">
+                ${isFeaturedCard ? (product.featuredTag || 'Recomendado') : product.primaryCategory}
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-ama-gold/15 border border-ama-gold/30 text-ama-goldBright text-[10px] font-bold">
+                ${product.badge}
+              </span>
+            </div>
+
+            <div class="transform group-hover:scale-105 transition-transform duration-300 my-1 flex items-center justify-center">
+              ${getProductSVG(product)}
+            </div>
+          </div>
+
+          <!-- Cuerpo de la tarjeta -->
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-white leading-snug">
+                  ${product.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-ama-muted mt-1.5 leading-relaxed">
+                  ${product.description}
+                </p>
+              </div>
+
+              <!-- Selector de opción / tamaño / combo -->
+              ${
+                hasMultipleVariants
+                  ? `<div class="space-y-1.5">
+                      <span class="block text-[11px] font-bold uppercase tracking-wider text-ama-goldLight">
+                        Elige tu opción:
+                      </span>
+                      <div class="flex flex-col gap-1.5">
+                        ${product.variants
+                          .map(v => {
+                            const isSel = v.id === activeVar.id;
+                            return `
+                              <button
+                                type="button"
+                                onclick="selectProductVariant('${product.id}', '${v.id}')"
+                                class="w-full px-3 py-2 rounded-xl text-xs font-semibold border text-left flex items-center justify-between gap-2 transition-all ${
+                                  isSel
+                                    ? 'bg-ama-gold/20 text-white border-ama-goldBright shadow-2xs'
+                                    : 'bg-ama-surface text-ama-muted border-ama-gold/25 hover:border-ama-gold hover:text-white'
+                                }"
+                              >
+                                <span>${v.label}</span>
+                                <span class="font-bold text-ama-goldBright shrink-0">${formatMXN(v.price)}</span>
+                              </button>
+                            `;
+                          })
+                          .join('')}
+                      </div>
+                    </div>`
+                  : `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ama-surface border border-ama-gold/25 text-xs font-semibold text-ama-cream">
+                      <i class="fa-solid fa-tag text-ama-goldBright text-[10px]"></i>
+                      <span>Presentación: ${activeVar.label}</span>
+                    </div>`
+              }
+            </div>
+
+            <div class="space-y-3 pt-3 border-t border-ama-gold/20">
+              <!-- Precio dinámico -->
+              <div class="flex items-baseline justify-between gap-2">
+                <div>
+                  <span class="text-xs text-ama-muted block">${activeVar.label}:</span>
+                  <span class="font-display text-2xl font-bold text-ama-goldBright">${formatMXN(activeVar.price)}</span>
+                  <span class="text-xs text-ama-muted">MXN / ${activeVar.unit}</span>
+                </div>
+              </div>
+
+              <!-- Cantidad + Agregar a la orden -->
+              <div class="flex items-center gap-2">
+                <div class="inline-flex items-center rounded-xl bg-ama-surface border border-ama-gold/35 p-1">
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${product.id}', -1)"
+                    class="w-8 h-8 rounded-lg hover:bg-ama-card text-white font-bold flex items-center justify-center"
+                    aria-label="Disminuir cantidad"
+                  >
+                    &minus;
+                  </button>
+                  <span data-qty-id="${product.id}" class="w-8 text-center text-sm font-bold text-white">
+                    ${qty}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="updateCardQty('${product.id}', 1)"
+                    class="w-8 h-8 rounded-lg hover:bg-ama-card text-white font-bold flex items-center justify-center"
+                    aria-label="Aumentar cantidad"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="flex-1 py-2.5 px-3.5 rounded-xl gold-btn text-ama-carbon font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                  <span>Agregar</span>
+                </button>
+              </div>
+
+              <!-- Botones directos a las dos líneas de WhatsApp -->
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onclick="orderSingleWhatsApp('${product.id}', 1)"
+                  class="py-2 px-2 rounded-xl bg-ama-surface hover:bg-black text-white border border-[#25D366]/35 font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors"
+                  title="Pedir directo a WhatsApp 1 (56 1805 6102)"
+                >
+                  <i class="fa-brands fa-whatsapp text-[#25D366]"></i>
+                  <span>WA 1 · 6102</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="orderSingleWhatsApp('${product.id}', 2)"
+                  class="py-2 px-2 rounded-xl bg-ama-surface hover:bg-black text-white border border-[#25D366]/35 font-semibold text-[11px] flex items-center justify-center gap-1 transition-colors"
+                  title="Pedir directo a WhatsApp 2 (55 8355 5487)"
+                >
+                  <i class="fa-brands fa-whatsapp text-[#25D366]"></i>
+                  <span>WA 2 · 5487</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedProducts() {
+      const container = document.getElementById('featured-products-grid');
+      if (!container) return;
+      const featured = PRODUCTS.filter(p => p.featured);
+      container.innerHTML = featured.map(product => buildProductCardHTML(product, 'feat')).join('');
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}', '${cat.anchor}')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'gold-btn text-ama-carbon font-extrabold shadow-xs'
+                : 'bg-ama-card text-ama-muted hover:text-white border border-ama-gold/30 hover:border-ama-gold'
+            }"
+          >
+            <i class="fa-solid ${cat.icon} ${active ? 'text-ama-carbon' : 'text-ama-goldBright'}"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId, anchor) {
+      activeCategory = catId;
+      if (anchor) {
+        history.replaceState(null, '', `#${anchor}`);
+      }
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const term = searchQuery.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'Todos' || p.categories.includes(activeCategory);
+        const matchTerm =
+          !term ||
+          p.name.toLowerCase().includes(term) ||
+          p.description.toLowerCase().includes(term) ||
+          p.variants.some(v => v.label.toLowerCase().includes(term));
+        return matchCat && matchTerm;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => buildProductCardHTML(product, 'cat')).join('');
+    }
+
+    function selectProductVariant(productId, variantId) {
+      selectedVariants[productId] = variantId;
+      renderFeaturedProducts();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Todos';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      history.replaceState(null, '', '#cat-todos');
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function updateCardQty(productId, delta) {
+      const current = cardQuantities[productId] || 1;
+      const next = Math.max(1, Math.min(99, current + delta));
+      cardQuantities[productId] = next;
+      document.querySelectorAll(`[data-qty-id="${productId}"]`).forEach(el => {
+        el.textContent = next;
+      });
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('hamburguesas_ama_cart_v1', JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const variantId = selectedVariants[product.id] || product.variants[0].id;
+      const variant = product.variants.find(v => v.id === variantId) || product.variants[0];
+
+      const cartKey = `${product.id}__${variant.id}`;
+      const displayLabel = `${product.name} — ${variant.label}`;
+
+      const qtyToAdd = cardQuantities[productId] || 1;
+      const existing = cart.find(item => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: displayLabel,
+          price: variant.price,
+          unit: variant.unit,
+          qty: qtyToAdd
+        });
+      }
+
+      cardQuantities[productId] = 1;
+      document.querySelectorAll(`[data-qty-id="${productId}"]`).forEach(el => {
+        el.textContent = 1;
+      });
+
+      saveCart();
+      renderCart();
+      showToast(`Agregado: ${qtyToAdd} × ${displayLabel}`);
+    }
+
+    function updateCartItemQty(cartKey, delta) {
+      const idx = cart.findIndex(i => i.key === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function removeCartItem(cartKey) {
+      cart = cart.filter(i => i.key !== cartKey);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast('Orden vaciada');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const subtitle = document.getElementById('cart-subtitle');
+      const totalEl = document.getElementById('cart-total');
+      const sectionCta = document.getElementById('section-cart-cta');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalItems;
+      subtitle.textContent = `${totalItems} ${totalItems === 1 ? 'artículo en tu orden' : 'artículos en tu orden'}`;
+      totalEl.textContent = `${formatMXN(totalAmount)} MXN`;
+      if (sectionCta) {
+        sectionCta.textContent = `Abrir Mi Orden (${totalItems})`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+            <div class="w-16 h-16 rounded-full bg-ama-card border border-ama-gold/40 text-ama-goldBright flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-burger"></i>
+            </div>
+            <p class="font-display text-base font-bold text-white">Tu orden está vacía</p>
+            <p class="text-xs text-ama-muted mt-1 max-w-xs">
+              Agrega tu Combo de la Escuela, Combo AMA Gallero, papas fritas o bebidas desde el menú.
+            </p>
+            <button
+              type="button"
+              onclick="toggleCart(false)"
+              class="mt-5 px-5 py-2.5 rounded-xl gold-btn text-ama-carbon text-xs font-extrabold"
+            >
+              Ver Menú
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-ama-card rounded-2xl p-3.5 border border-ama-gold/25 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h4 class="text-sm font-bold text-white leading-snug">${item.name}</h4>
+            <p class="text-xs text-ama-muted mt-0.5">
+              ${formatMXN(item.price)} c/u &bull; Subtotal: <strong class="text-ama-goldBright">${formatMXN(item.price * item.qty)}</strong>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="inline-flex items-center rounded-xl bg-ama-surface border border-ama-gold/30 p-0.5">
+              <button
+                type="button"
+                onclick="updateCartItemQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg hover:bg-ama-card text-white font-bold text-sm flex items-center justify-center"
+                aria-label="Restar"
+              >
+                &minus;
+              </button>
+              <span class="w-7 text-center text-xs font-bold text-white">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateCartItemQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg hover:bg-ama-card text-white font-bold text-sm flex items-center justify-center"
+                aria-label="Sumar"
+              >
+                +
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="removeCartItem('${item.key}')"
+              class="w-8 h-8 rounded-xl text-ama-muted hover:text-red-400 hover:bg-red-950/50 flex items-center justify-center transition-colors"
+              aria-label="Eliminar artículo"
+            >
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 250);
+        document.body.style.overflow = '';
+      }
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById('customer-name').value.trim();
+      const phone = document.getElementById('customer-phone').value.trim();
+      const mode = document.getElementById('delivery-mode').value;
+      const notes = document.getElementById('customer-notes').value.trim();
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const lines = [
+        `*${CONFIG.brandName}*`,
+        `_${CONFIG.slogan}_`,
+        ``,
+        `*Cliente:* ${name || 'No especificado'}`,
+      ];
+
+      if (phone) lines.push(`*Teléfono:* ${phone}`);
+      lines.push(`*Entrega:* ${mode}`);
+      if (notes) lines.push(`*Notas:* ${notes}`);
+
+      lines.push(``, `*Detalle de la orden:*`);
+      cart.forEach(item => {
+        lines.push(`• ${item.qty} × ${item.name} — ${formatMXN(item.price * item.qty)} MXN`);
+      });
+
+      lines.push(
+        ``,
+        `*Total a pagar:* ${formatMXN(totalAmount)} MXN`,
+        ``,
+        `${CONFIG.seal}`
+      );
+
+      return lines.join('\n');
+    }
+
+    function getWhatsAppDigits(line = 1) {
+      const raw = line === 2 ? CONFIG.whatsappNumber2 : CONFIG.whatsappNumber1;
+      const fallback = line === 2 ? DEFAULT_CONFIG.whatsappNumber2 : DEFAULT_CONFIG.whatsappNumber1;
+      const digits = (raw || '').replace(/\D/g, '');
+      return digits || fallback;
+    }
+
+    function sendOrderWhatsApp(line = 1) {
+      if (cart.length === 0) {
+        showToast('Agrega al menos un producto antes de enviar', 'error');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      if (!name) {
+        showToast('Por favor escribe tu nombre para el pedido', 'error');
+        document.getElementById('customer-name').focus();
+        return;
+      }
+
+      const cleanPhone = getWhatsAppDigits(line);
+      const message = buildOrderSummaryText();
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Tu orden está vacía', 'error');
+        return;
+      }
+      copyTextToClipboard(buildOrderSummaryText(), 'Orden copiada al portapapeles');
+    }
+
+    function orderSingleWhatsApp(productId, line = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const variantId = selectedVariants[product.id] || product.variants[0].id;
+      const variant = product.variants.find(v => v.id === variantId) || product.variants[0];
+      const fullName = `${product.name} (${variant.label})`;
+
+      const qty = cardQuantities[productId] || 1;
+      const subtotal = variant.price * qty;
+      const cleanPhone = getWhatsAppDigits(line);
+
+      const msg = [
+        `*${CONFIG.brandName}*`,
+        ``,
+        `Hola, quiero pedir:`,
+        `• ${qty} × *${fullName}* (${formatMXN(subtotal)} MXN)`,
+        ``,
+        `¿Me confirmas tiempo de entrega?`,
+        `${CONFIG.seal}`
+      ].join('\n');
+
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDirectWhatsApp(line = 1) {
+      const cleanPhone = getWhatsAppDigits(line);
+      const msg = `Hola *${CONFIG.brandName}*, quiero hacer un pedido del menú.`;
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No se pudo copiar el enlace', 'error');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function copyCategoryLink() {
+      const cat = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+      const baseUrl = window.location.href.split('#')[0];
+      copyTextToClipboard(`${baseUrl}#${cat.anchor}`, `Enlace de "${cat.label}" copiado`);
+    }
+
+    function copyCatalogShareLink() {
+      const baseUrl = window.location.href.split('#')[0];
+      copyTextToClipboard(`${baseUrl}#catalogo`, 'Enlace del menú copiado para compartir');
+    }
+
+    function applySocialLinksUI() {
+      const waLabel = document.getElementById('display-wa-number');
+      const disp1 = formatPhoneDisplay(CONFIG.whatsappNumber1);
+      const disp2 = formatPhoneDisplay(CONFIG.whatsappNumber2);
+
+      if (waLabel) {
+        waLabel.innerHTML = `Línea 1: <strong class="text-white">${disp1}</strong><br />Línea 2: <strong class="text-white">${disp2}</strong>`;
+      }
+
+      const btnWa1 = document.getElementById('btn-wa-1-label');
+      const btnWa2 = document.getElementById('btn-wa-2-label');
+      if (btnWa1) btnWa1.textContent = `WhatsApp 1 (${disp1})`;
+      if (btnWa2) btnWa2.textContent = `WhatsApp 2 (${disp2})`;
+
+      const igLink = document.getElementById('link-instagram');
+      if (igLink) igLink.href = CONFIG.instagramUrl || DEFAULT_CONFIG.instagramUrl;
+    }
+
+    function toggleConfigModal(open) {
+      const modal = document.getElementById('config-modal');
+      if (open) {
+        document.getElementById('cfg-whatsapp-1').value = CONFIG.whatsappNumber1 || '';
+        document.getElementById('cfg-whatsapp-2').value = CONFIG.whatsappNumber2 || '';
+        document.getElementById('cfg-instagram').value = CONFIG.instagramUrl || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveConfigForm(event) {
+      event.preventDefault();
+      const rawWa1 = document.getElementById('cfg-whatsapp-1').value.replace(/\D/g, '');
+      const rawWa2 = document.getElementById('cfg-whatsapp-2').value.replace(/\D/g, '');
+      CONFIG.whatsappNumber1 = rawWa1 || DEFAULT_CONFIG.whatsappNumber1;
+      CONFIG.whatsappNumber2 = rawWa2 || DEFAULT_CONFIG.whatsappNumber2;
+      CONFIG.instagramUrl = document.getElementById('cfg-instagram').value.trim() || DEFAULT_CONFIG.instagramUrl;
+
+      try {
+        localStorage.setItem('hamburguesas_ama_config_v1', JSON.stringify(CONFIG));
+      } catch (e) {}
+
+      applySocialLinksUI();
+      toggleConfigModal(false);
+      showToast('Enlaces guardados correctamente');
+    }
+
+    function syncCategoryFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      const found = CATEGORIES.find(c => c.anchor === hash);
+      if (found) {
+        activeCategory = found.id;
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 border ${
+        isError
+          ? 'bg-red-800 text-white border-red-600'
+          : 'bg-ama-carbon text-white border-ama-gold/60'
+      }`;
+
+      toast.innerHTML = `
+        <i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check text-ama-goldBright'}"></i>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    window.addEventListener('hashchange', () => {
+      syncCategoryFromHash();
+      renderCategoryTabs();
+      renderProducts();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncCategoryFromHash();
+      renderFeaturedProducts();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      applySocialLinksUI();
+    });
+  </script>
+</body>
+</html>
